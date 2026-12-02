@@ -1,0 +1,10 @@
+.env
+.env.*
+!.env.example
+.DS_Store
+node_modules
+cache/
+.runtime_url
+*.log
+.agents/
+skills-lock.json

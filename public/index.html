@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IP Fraud CHECKER</title>
+<link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+<div class="shell">
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <h1>IP Fraud CHECKER</h1>
+        <p class="sub">8 провайдеров · одновременная проверка</p>
+      </div>
+    </div>
+    <button class="btn btn-quiet" id="settingsToggle" aria-expanded="false">Настройки</button>
+  </header>
+
+  <section class="panel settings" id="settings" hidden>
+    <div class="provider-grid">
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="ipqsEnabled" checked>
+          <span class="provider-name">IPQualityScore</span>
+          <span class="provider-badge" id="ipqsEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>API‑ключ</span>
+            <input id="apiKey" type="text" autocomplete="off" spellcheck="false" placeholder="ключ из .env">
+          </label>
+          <div class="field">
+            <span>Строгость</span>
+            <div class="segmented" id="strictness" role="tablist">
+              <button type="button" data-v="0">Мягкая</button>
+              <button type="button" data-v="1">Средняя</button>
+              <button type="button" data-v="2">Строгая</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="scamalyticsEnabled" checked>
+          <span class="provider-name">Scamalytics</span>
+          <span class="provider-badge" id="scamalyticsEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>Логин (User)</span>
+            <input id="scamalyticsUser" type="text" autocomplete="off" spellcheck="false" placeholder="логин из .env">
+          </label>
+          <label class="field">
+            <span>API‑ключ</span>
+            <input id="scamalyticsKey" type="text" autocomplete="off" spellcheck="false" placeholder="ключ из .env">
+          </label>
+        </div>
+      </div>
+
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="abuseipdbEnabled" checked>
+          <span class="provider-name">AbuseIPDB</span>
+          <span class="provider-badge" id="abuseipdbEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>API‑ключ</span>
+            <input id="abuseipdbKey" type="text" autocomplete="off" spellcheck="false" placeholder="ключ из .env">
+          </label>
+        </div>
+      </div>
+
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="proxycheckEnabled" checked>
+          <span class="provider-name">proxycheck.io</span>
+          <span class="provider-badge" id="proxycheckEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>API‑ключ (необяз.)</span>
+            <input id="proxycheckKey" type="text" autocomplete="off" spellcheck="false" placeholder="без ключа: до 100/день">
+          </label>
+        </div>
+      </div>
+
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="ipapiEnabled" checked>
+          <span class="provider-name">ipapi.is</span>
+          <span class="provider-badge" id="ipapiEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>API‑ключ (необяз.)</span>
+            <input id="ipapiKey" type="text" autocomplete="off" spellcheck="false" placeholder="без ключа: базовый ответ">
+          </label>
+        </div>
+      </div>
+
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="iphubEnabled" checked>
+          <span class="provider-name">IPHub</span>
+          <span class="provider-badge" id="iphubEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>API‑ключ (X‑Key)</span>
+            <input id="iphubKey" type="text" autocomplete="off" spellcheck="false" placeholder="ключ из .env">
+          </label>
+        </div>
+      </div>
+
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="ipdataEnabled" checked>
+          <span class="provider-name">ipdata</span>
+          <span class="provider-badge" id="ipdataEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>API‑ключ</span>
+            <input id="ipdataKey" type="text" autocomplete="off" spellcheck="false" placeholder="ключ из .env">
+          </label>
+        </div>
+      </div>
+
+      <div class="provider-cfg">
+        <label class="provider-head">
+          <input type="checkbox" id="greynoiseEnabled" checked>
+          <span class="provider-name">GreyNoise Community</span>
+          <span class="provider-badge" id="greynoiseEnvBadge" hidden>.env</span>
+        </label>
+        <div class="provider-fields">
+          <label class="field">
+            <span>API‑ключ (необяз.)</span>
+            <input id="greynoiseKey" type="text" autocomplete="off" spellcheck="false" placeholder="работает и без ключа">
+          </label>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-footer">
+      <label class="field field-inline">
+        <span>Потоки</span>
+        <div class="segmented segmented-lg" id="concurrency" role="group" aria-label="Потоки">
+          <button type="button" data-v="5">5</button>
+          <button type="button" data-v="10">10</button>
+          <button type="button" data-v="20">20</button>
+          <button type="button" data-v="30">30</button>
+          <button type="button" data-v="40" class="active">40</button>
+          <button type="button" data-v="50">50</button>
+          <button type="button" data-v="100">100</button>
+        </div>
+      </label>
+      <p class="note" id="keyNote">Ключи хранятся только в этом браузере. Пустые поля берут значения из .env.</p>
+    </div>
+  </section>
+
+  <div class="alert" id="alert" hidden></div>
+
+  <section class="panel input-panel">
+    <textarea id="input" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="8.8.8.8&#10;1.1.1.1&#10;socks5://user:pass@host:1080"></textarea>
+    <div class="input-bar">
+      <span class="hint">IP или прокси‑ссылка — по одной в строке</span>
+      <div class="input-actions">
+        <label class="check"><input type="checkbox" id="ignoreCache"><span>Игнорировать кэш</span></label>
+        <button class="btn btn-quiet" id="pasteBtn" type="button">Вставить</button>
+        <button class="btn btn-quiet" id="clearBtn" type="button">Очистить</button>
+        <button class="btn btn-primary" id="runBtn" type="button">Проверить</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="results" id="results" hidden>
+    <div class="results-bar">
+      <div class="summary" id="summary"></div>
+      <div class="results-actions">
+        <label class="check"><input type="checkbox" id="validOnly"><span>Только валидные</span></label>
+        <button class="btn btn-quiet" id="recheckSelectedBtn" type="button" disabled>Перепроверить выбранные</button>
+        <button class="btn btn-quiet" id="copySelectedBtn" type="button" disabled>Копировать выбранные (0)</button>
+        <button class="btn btn-quiet" id="deleteSelectedBtn" type="button" disabled>Удалить выбранные (0)</button>
+        <button class="btn btn-quiet" id="deleteRiskyBtn" type="button">Удалить рискованные</button>
+        <button class="btn btn-quiet" id="deleteAllBtn" type="button">Удалить все</button>
+        <button class="btn btn-quiet" id="clearCacheBtn" type="button">Очистить кэш</button>
+        <button class="btn btn-quiet" id="exportBtn" type="button">CSV</button>
+      </div>
+    </div>
+    <div class="progress" id="progress"><span id="progressBar"></span></div>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th class="c-check"><input type="checkbox" id="selectAll" title="Выбрать все"></th>
+            <th class="c-ip">IP</th>
+            <th class="c-score">Скор</th>
+            <th class="c-sources">Сервисы</th>
+            <th class="c-flags">Признаки</th>
+            <th class="c-geo">Гео</th>
+            <th class="c-isp">Провайдер</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <p class="footnote">Локальная проверка одновременно через IPQualityScore, Scamalytics, AbuseIPDB, proxycheck.io, ipapi.is, IPHub, ipdata и GreyNoise Community. Для прокси‑ссылок сначала определяется реальный выходной IP.</p>
+</div>
+<script src="/app.js"></script>
+</body>
+</html>

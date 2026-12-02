@@ -1,0 +1,12 @@
+{
+  "name": "ip-fraud-checker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IP Fraud CHECKER — IPQualityScore IP reputation checker with bulk proxy support",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
